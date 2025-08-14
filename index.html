@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCraft - Login & Signup</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: url('https://images.unsplash.com/photo-1604079628046-9439c2b63996?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+        text-align: center;
+    }
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(135deg, rgba(75,0,130,0.4), rgba(0,255,200,0.3));
+        backdrop-filter: blur(5px);
+        z-index: 0;
+    }
+    .title {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 20px;
+    }
+    .title h1 {
+        font-size: 3rem;
+        color: #00ffcc;
+        text-shadow: 0 0 10px #00ffcc, 0 0 20px #7b2ff7, 0 0 40px #00ffaa;
+        margin: 0;
+    }
+    .title p {
+        font-size: 1.1rem;
+        color: #ffffffcc;
+        text-shadow: 0 0 5px rgba(0,255,170,0.6);
+        margin: 5px 0 15px;
+    }
+    .container {
+        position: relative;
+        z-index: 1;
+        background: rgba(20, 20, 20, 0.8);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 15px;
+        width: 320px;
+        box-shadow: 0 0 20px rgba(0,255,150,0.6);
+        color: white;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+    h2 {
+        margin-bottom: 20px;
+        color: #00ffcc;
+        text-shadow: 0 0 10px rgba(0,255,204,0.9);
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        font-size: 14px;
+        box-shadow: inset 0 0 5px rgba(0,255,200,0.5);
+    }
+    input::placeholder {
+        color: rgba(255,255,255,0.6);
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #7b2ff7, #00ff88);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 15px rgba(123,47,247,0.7);
+    }
+    button:hover {
+        background: linear-gradient(90deg, #8d4dfc, #00ffaa);
+        box-shadow: 0 0 20px rgba(0,255,170,0.9);
+    }
+    .toggle {
+        margin-top: 15px;
+        font-size: 14px;
+        cursor: pointer;
+        color: #00ffaa;
+        text-shadow: 0 0 5px rgba(0,255,170,0.8);
+    }
+    .hidden {
+        display: none;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(-20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="title">
+    <h1>CodeCraft</h1>
+    <p>Level Up Your Coding Skills</p>
+</div>
+
+<div class="container">
+    <!-- Login Form -->
+    <div id="loginForm">
+        <h2>Login</h2>
+        <input type="text" id="loginUser" placeholder="Username" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <button onclick="login()">Login</button>
+        <div class="toggle" onclick="toggleForm('signup')">Don't have an account? Sign up</div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="hidden">
+        <h2>Sign Up</h2>
+        <input type="text" id="signupUser" placeholder="Username" required>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+        <input type="password" id="signupPass" placeholder="Password" required>
+        <button onclick="signup()">Sign Up</button>
+        <div class="toggle" onclick="toggleForm('login')">Already have an account? Login</div>
+    </div>
+</div>
+
+<script>
+    function toggleForm(form) {
+        document.getElementById('loginForm').classList.toggle('hidden', form === 'signup');
+        document.getElementById('signupForm').classList.toggle('hidden', form === 'login');
+    }
+
+    function login() {
+        let user = document.getElementById("loginUser").value;
+        let pass = document.getElementById("loginPass").value;
+        if(user && pass) {
+            alert(`Welcome back, ${user}!`);
+        } else {
+            alert("Please fill in all fields.");
+        }
+    }
+
+    function signup() {
+        let user = document.getElementById("signupUser").value;
+        let email = document.getElementById("signupEmail").value;
+        let pass = document.getElementById("signupPass").value;
+        if(user && email && pass) {
+            alert(`Account created for ${user}! Please login.`);
+            toggleForm('login');
+        } else {
+            alert("Please fill in all fields.");
+        }
+    }
+</script>
+
+</body>
+</html>
